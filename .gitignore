@@ -1,0 +1,14 @@
+heritage.sqlite*
+node_modules/
+dist/server/
+
+aspnet/bin/
+aspnet/obj/
+.env
+.env.*
+!.env.example
+*.log
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

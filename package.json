@@ -1,0 +1,9 @@
+{
+  "name": "heritage-216",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node local.mjs"
+  }
+}
