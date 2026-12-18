@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build marketplace
+        run: dotnet build aspnet/Heritage216.csproj -c Release
+      - name: Check storefront and product API
+        run: |
+          dotnet run --project aspnet/Heritage216.csproj -c Release --no-build --no-launch-profile --urls http://localhost:5178 &
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://localhost:5178/ | grep -i '<html'
+          curl -fsS http://localhost:5178/api/products | jq -e 'type == "array"'
